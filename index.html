@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Hand-Controlled Rose</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Video Element for Camera Feed -->
+        <video id="input_video" autoplay playsinline style="display: none;"></video>
+        
+        <!-- Output Canvas for Rendering -->
+        <canvas id="output_canvas"></canvas>
+
+        <!-- UI Elements -->
+        <div class="ui-panel">
+            <h1>Mystic Rose</h1>
+            <p class="subtitle">Shape nature with your gestures</p>
+            
+            <div class="controls">
+                <div class="control-box">
+                    <span class="label">Left Hand (Growth)</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" id="growth-bar"></div>
+                    </div>
+                    <span class="hint">Open / Close Hand</span>
+                </div>
+                
+                <div class="control-box">
+                    <span class="label">Right Hand (Bloom)</span>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar" id="bloom-bar"></div>
+                    </div>
+                    <span class="hint">Open / Close Hand</span>
+                </div>
+            </div>
+            
+            <div id="loading" class="loading-text">
+                <span class="spinner"></span> Initializing AI & Camera...
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
